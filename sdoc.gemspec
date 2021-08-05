@@ -22,7 +22,9 @@ Gem::Specification.new do |s|
   s.rdoc_options = ["--charset=UTF-8"]
   s.extra_rdoc_files = ["README.md"]
 
-  s.add_runtime_dependency("rdoc", ">= 5.0")
+  # https://www.ruby-lang.org/en/news/2021/05/02/os-command-injection-in-rdoc/
+  #
+  s.add_runtime_dependency("rdoc", ">= 6.3.1")
 
   if defined?(JRUBY_VERSION)
     s.platform = Gem::Platform.new(['universal', 'java', nil])
