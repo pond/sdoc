@@ -125,6 +125,7 @@
     </table>
 <%   end %>
 
+
 <%   unless attributes.empty? %>
     <!-- Section attributes -->
     <div class="sectiontitle">Attributes</div>
@@ -140,6 +141,7 @@
 <%     end %>
     </table>
 <%   end %>
+
 
 <!-- Methods -->
 <%
@@ -169,16 +171,13 @@
 
 <%         unless method.aliases.empty? %>
         <div class="aka">
-            Also aliased as:
-            <%=
-             method.aliases.map do |aka|
+            Also aliased as: <%= method.aliases.map do |aka|
                if aka.parent then # HACK lib/rexml/encodings
                  %{<a href="#{context.aref_to aka.path}">#{h aka.name}</a>}
                else
                  h aka.name
                end
-             end.join( ", " )
-            %>
+             end.join( ", " ) %>
         </div>
 <%         end %>
 
