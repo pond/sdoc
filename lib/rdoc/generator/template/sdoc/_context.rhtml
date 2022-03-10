@@ -5,6 +5,7 @@
     </div>
 <% end %>
 
+
 <% unless context.requires.empty? %>
     <!-- File only: requires -->
     <div class="sectiontitle">Required Files</div>
@@ -14,6 +15,7 @@
 <%   end %>
     </ul>
 <% end %>
+
 
 <% sections = context.sections.select { |s| s.title }.sort_by{ |s| s.title.to_s } %>
 <% unless sections.empty? then %>
@@ -25,6 +27,7 @@
 <%   end %>
     </ul>
 <% end %>
+
 
 <% unless context.classes_and_modules.empty? %>
     <!-- Namespace -->
@@ -45,6 +48,7 @@
     </ul>
 <% end %>
 
+
 <% unless context.method_list.empty? %>
     <!-- Method ref -->
     <div class="sectiontitle">Methods</div>
@@ -54,7 +58,9 @@
         <dd>
             <ul>
 <%     group[:methods].each_with_index do |method, i| %>
-<%       comma = group[:methods].size == i+1 ? '' : ',' %>
+              <%
+                comma = group[:methods].size == i+1 ? '' : ','
+              %>
                 <li>
                     <a href="#<%= method.aref %>"><%= h method.name %></a><%= comma %>
                 </li>
@@ -83,7 +89,10 @@
     </ul>
 <% end %>
 
+
+
 <% context.each_section do |section, constants, attributes| %>
+
 <%   if section.title then %>
     <div class="contenttitle" id="<%= h section.aref %>">
         <%= h section.title %>
