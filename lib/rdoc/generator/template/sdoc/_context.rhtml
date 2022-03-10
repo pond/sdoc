@@ -1,7 +1,7 @@
 <div id="content">
   <% unless (description = context.description).empty? %>
     <div class="description">
-        <%= description %>
+      <%= description %>
     </div>
   <% end %>
 
@@ -56,7 +56,7 @@
         <dt><%= group[:name] %></dt>
         <dd>
           <ul>
-            <% group[:methods].each_with_index do |method, i| %>
+            <% group[:methods].each_with_index do |method, i|  %>
               <%
                 comma = group[:methods].size == i+1 ? '' : ','
               %>
@@ -132,7 +132,7 @@
         <% attributes.each do |attrib| %>
           <tr valign='top' id='<%= h attrib.aref %>'>
             <td class='attr-rw'>
-                [<%= attrib.rw %>]
+              [<%= attrib.rw %>]
             </td>
             <td class='attr-name'><%= h attrib.name %></td>
             <td class='attr-desc'><%= attrib.description.strip %></td>
@@ -218,12 +218,11 @@
               </p>
               <div id="<%= method.aref %>_source" class="dyn-source">
                 <pre><%= markup %></pre>
+              </div>
             </div>
+          <% end %>
         </div>
-<%         end %>
-    </div>
-<%       end %><%# methods.each %>
-<%     end   %><%# visibilities.each %>
-<%   end     %><%# context.methods_by_type %>
-<% end       %><%# context.each_section %>
+      <% end %><%# methods.each %>
+    <% end; end %><%# visibilities.each and context.methods_by_type %>
+  <% end %><%# context.each_section %>
 </div>
