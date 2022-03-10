@@ -17,10 +17,10 @@ module SDoc::Templatable
       template.result( context )
     rescue NoMethodError => err
       raise RDoc::Error, "Error while evaluating %s: %s (at %p)" % [
-              templatefile.to_s,
-              err.message,
-              eval( "_erbout[-50,50]", context )
-            ], err.backtrace
+        templatefile.to_s,
+        err.message,
+        eval( "_erbout[-50,50]", context )
+        ], err.backtrace
     end
   end
 
