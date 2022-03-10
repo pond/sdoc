@@ -1,3 +1,3 @@
 module SDoc
-  VERSION = '1.0.1'
+  VERSION = '2.3.1'
 end
