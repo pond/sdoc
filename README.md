@@ -1,6 +1,6 @@
 # SDoc
 
-[![Build Status](https://travis-ci.org/zzak/sdoc.png?branch=master)](https://travis-ci.org/zzak/sdoc)
+[![Tests](https://github.com/zzak/sdoc/actions/workflows/test.yml/badge.svg)](https://github.com/zzak/sdoc/actions/workflows/test.yml)
 
 **Powering http://api.rubyonrails.org/**
 
@@ -90,6 +90,34 @@ Please feel free to still report issues here for both projects, especially if yo
 
 As maintainer of both projects, I'll see if I can identify the root of the cause :bow: :bow: :bow:
 
+## Contributing
+
+If you'd like to contribute you can generate the Rails main branch documentation by running:
+
+```bash
+rake test:rails
+```
+
+You can generate the Ruby default branch documentation by running:
+
+```bash
+rake test:ruby
+```
+
+You can generate merged Rails and Ruby documentation by running:
+
+```bash
+rake test:merged
+```
+
+The generated documentation will be put into `doc/public` directory.
+To view the just generated documentation start up a rack application by running:
+
+```bash
+rackup config.ru
+```
+
+Then open http://localhost:9292 in the browser to view the documentation.
 
 ### Who?
 

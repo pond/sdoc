@@ -2,9 +2,15 @@ source "https://rubygems.org"
 
 gemspec
 
-gem "rake", "< 11"
-gem "minitest"
+gem "rack"
+gem "rake"
 gem "hoe"
+gem "minitest"
+
+
+if RUBY_VERSION.to_f <= 2.5
+  gem "psych", "< 4.0"
+end
 
 if ENV["rdoc"] == "master"
   gem "rdoc", :github => "ruby/rdoc"
